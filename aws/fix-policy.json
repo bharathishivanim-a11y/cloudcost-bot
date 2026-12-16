@@ -1,0 +1,17 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudCostBotBackups",
+      "Effect": "Allow",
+      "Action": ["ec2:CreateImage", "ec2:CreateSnapshot", "ec2:CreateTags"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudCostBotFixes",
+      "Effect": "Allow",
+      "Action": ["ec2:StopInstances", "ec2:DeleteVolume", "ec2:ReleaseAddress", "ec2:ModifySnapshotTier"],
+      "Resource": "*"
+    }
+  ]
+}
