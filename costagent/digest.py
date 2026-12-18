@@ -10,7 +10,7 @@ def _money(x):
 def finding_blocks(f) -> list:
     return [
         {"type": "section", "text": {"type": "mrkdwn", "text":
-            f"*{f.title}*\n{f.detail}\nCosts *{_money(f.monthly_cost)}/mo* · Fix saves *{_money(f.monthly_saving)}/mo*\n"
+            f"*{f.title}*\n{f.resource_type} `{f.resource_id}` · {f.region} · <{f.console_url}|Open in AWS console>\n{f.detail}\nCosts *{_money(f.monthly_cost)}/mo* · Fix saves *{_money(f.monthly_saving)}/mo*\n"
             f"_Approve will: {f.backup} {f.fix}_"}},
         {"type": "actions", "block_id": f"finding|{f.id}", "elements": [
             {"type": "button", "action_id": "approve", "style": "primary", "value": f.id,

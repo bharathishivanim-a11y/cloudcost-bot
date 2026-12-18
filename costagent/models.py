@@ -86,3 +86,18 @@ class Finding:
     backup: str             # plain words: what backup is taken first
     region: str = "us-east-1"
     extra: dict = field(default_factory=dict)
+
+    @property
+    def resource_type(self) -> str:
+        return {"idle_instance": "EC2 server", "unattached_volume": "EBS disk",
+                "unused_ip": "Elastic IP address", "old_snapshot": "EBS snapshot"}.get(self.kind, self.kind)
+
+    @property
+    def console_url(self) -> str:
+        """Link straight to this resource in the AWS console."""
+        r = self.region
+        page = {"idle_instance": f"InstanceDetails:instanceId={self.resource_id}",
+                "unattached_volume": f"VolumeDetails:volumeId={self.resource_id}",
+                "unused_ip": f"ElasticIpDetails:AllocationId={self.resource_id}",
+                "old_snapshot": f"SnapshotDetails:snapshotId={self.resource_id}"}.get(self.kind, "Home:")
+        return f"https://{r}.console.aws.amazon.com/ec2/home?region={r}#{page}"

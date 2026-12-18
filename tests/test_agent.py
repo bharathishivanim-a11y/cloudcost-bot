@@ -151,3 +151,16 @@ def test_ai_used_when_enabled(tmp_path):
 def test_ai_failure_falls_back_to_builtin(tmp_path, fake):
     a = CostAgent(SampleProvider(), Store(str(tmp_path / "y.db")), Explainer(client=fake, enabled=True))
     assert "EC2" in a.answer("why did costs jump?")
+
+
+def test_each_finding_links_to_its_exact_resource(agent):
+    _, blocks = agent.digest()
+    text = str(blocks)
+    f = agent.open_findings()[0]
+    assert f.console_url == (f"https://us-east-1.console.aws.amazon.com/ec2/home?region=us-east-1"
+                             f"#InstanceDetails:instanceId={f.resource_id}")
+    assert f"<{f.console_url}|Open in AWS console>" in text
+    kinds = {x.kind: x.console_url for x in agent.open_findings()}
+    assert "#VolumeDetails:volumeId=vol-" in kinds["unattached_volume"]
+    assert "#SnapshotDetails:snapshotId=snap-" in kinds["old_snapshot"]
+    assert "#ElasticIpDetails:AllocationId=eipalloc-" in kinds["unused_ip"]
